@@ -147,6 +147,12 @@ h1{font-size:clamp(2.55rem,11vw,3.4rem);line-height:1;font-weight:800;font-stret
 .mayor li{padding-block:20px;border-top:1px solid var(--campo-linea);color:var(--sobre-campo)}
 .mayor li strong{display:block;color:#fff;font-size:1.15rem;margin-bottom:4px}
 
+.oferta{margin-top:32px;background:var(--ambar-claro);border:1px solid var(--ambar);border-radius:18px;padding:clamp(20px,2.6vw,32px);display:grid;gap:14px;align-items:center}
+.oferta .eti{display:inline-block;background:var(--ambar);color:var(--tinta);font-weight:700;font-size:.9rem;padding:3px 12px;border-radius:999px}
+.oferta h3{margin:8px 0 4px;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.25}
+.oferta p{margin:0;color:var(--tinta)}
+.oferta .chico{color:var(--gris);font-size:.95rem;margin-top:6px}
+@media (min-width:860px){.oferta{grid-template-columns:1fr auto;gap:32px}}
 /* Precios */
 .precios{padding-block:var(--aire)}
 .precios .intro{margin-top:18px;color:var(--gris);max-width:38em}
@@ -369,6 +375,15 @@ details p{padding-bottom:22px;color:var(--gris);max-width:40em}
   <div class="caja">
     <h2>Pagas una vez al año</h2>
     <p class="intro">Primero pruebas 15 días con todo incluido, también lo del plan Pro. Después eliges. Cada licencia es para una computadora.</p>
+    <div class="oferta" id="oferta">
+      <div>
+        <span class="eti">Lanzamiento</span>
+        <h3>Las primeras 20 tiendas pagan Bs 249 (Básico) o Bs 399 (Pro) el primer año</h3>
+        <p>Y te cargamos tus productos gratis: nos mandas tu lista por WhatsApp y te la devolvemos lista para importar.</p>
+        <p class="chico">Cuenta cuando pagas, no se reservan cupos. Desde el segundo año se renueva a Bs 299 o Bs 449.</p>
+      </div>
+      <a class="boton verde" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20la%20oferta%20de%20lanzamiento"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero la oferta</a>
+    </div>
     <div class="planes">
       <article class="plan pro">
         <h3>Pro <span>Recomendado</span></h3>
