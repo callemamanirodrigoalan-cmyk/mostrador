@@ -1,320 +1,532 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-BO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mostrador: ventas, fiados y caja para tu tienda</title>
-<meta name="description" content="Programa para tiendas en Bolivia: controla ventas, fiados, caja e inventario. Funciona sin internet. Desde Bs 299 al año. Prueba 15 días gratis.">
-<meta property="og:title" content="Mostrador: tu tienda, en orden. Sin internet.">
-<meta property="og:description" content="Ventas, fiados, caja e inventario en tu computadora. Prueba 15 días gratis.">
-<meta property="og:image" content="img/vender.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Mostrador: sistema de ventas e inventario para Bolivia, sin internet</title>
+<meta name="description" content="Ventas, fiados, caja e inventario en la computadora de tu negocio. Funciona sin internet. Para tiendas, minimarkets, supermercados y distribuidoras de Bolivia. Prueba 15 días gratis.">
+<meta name="theme-color" content="#0b3a32">
+<link rel="canonical" href="https://callemamanirodrigoalan-cmyk.github.io/mostrador/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:url" content="https://callemamanirodrigoalan-cmyk.github.io/mostrador/">
+<meta property="og:title" content="Mostrador: cobra, fía y cuadra la caja. Sin internet.">
+<meta property="og:description" content="Sistema de ventas e inventario para negocios de Bolivia. Pruébalo 15 días gratis.">
+<meta property="og:image" content="https://callemamanirodrigoalan-cmyk.github.io/mostrador/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230f5c4d'/%3E%3Cg transform='translate(8 8)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* ==== CAMBIAR: tu número va en los enlaces wa.me (busca 59170000000) y el enlace de descarga (busca DESCARGA_URL) ==== */
-  :root{
-    --verde:#145c4b; --verde-2:#0f4a3c; --verde-claro:#e6f1ed; --ambar:#c98a12; --ambar-claro:#fdf3df;
-    --tinta:#1b2420; --gris:#5b6661; --linea:#e3e8e5; --fondo:#f7f8f6; --blanco:#fff; --rojo:#b42318;
-    --radio:18px; --sombra:0 10px 30px rgba(20,40,32,.10);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.55;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;height:auto;display:block}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;padding:15px 22px;border-radius:14px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
-  .btn:active{transform:scale(.98)}
-  .btn-wa{background:#1fa855;color:#fff}
-  .btn-wa:hover{background:#178f47}
-  .btn-sec{background:var(--blanco);color:var(--verde);border-color:var(--verde)}
-  .btn-sec:hover{background:var(--verde-claro)}
-  .btn svg{width:22px;height:22px;flex:none}
+@font-face{font-family:Archivo;src:url(fuentes/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
+:root{
+  --campo:#0b3a32;--campo-2:#124a40;--campo-linea:#2b5d53;--verde:#0f5c4d;--menta:#dcebe5;--sobre-campo:#c3d9d2;
+  --ambar:#e3a330;--ambar-2:#efb64c;--ambar-claro:#f9e6c0;--tinta:#1e2328;--gris:#55605c;--fondo:#fafaf7;--linea:#dcdfd8;--blanco:#fff;
+  --salida:cubic-bezier(.23,1,.32,1);
+  --margen:clamp(20px,5vw,72px);--ancho:1240px;--aire:clamp(76px,10vw,144px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-stretch:118%;font-weight:750;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.06}
+h3{font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.2;font-weight:700;letter-spacing:-.012em;font-stretch:108%;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+.claro :focus-visible{outline-color:var(--verde)}
+.caja{max-width:calc(var(--ancho) + 2*var(--margen));margin-inline:auto;padding-inline:var(--margen)}
+.saltar{position:absolute;left:12px;top:-60px;background:var(--ambar);color:var(--tinta);padding:12px 18px;border-radius:8px;z-index:9}
+.saltar:focus{top:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
-  .logo i{width:36px;height:36px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
-  .logo i svg{width:20px;height:20px}
-  .nav-links{display:none;gap:26px;font-weight:500;color:var(--gris)}
-  .nav-links a{text-decoration:none}
-  .nav .btn{padding:10px 16px;font-size:15px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;border:0;border-radius:12px;background:var(--ambar);color:var(--tinta);font-weight:700;font-size:1.0625rem;line-height:1.2;text-decoration:none;text-align:center;transition:transform .15s var(--salida),background-color .15s}
+.boton:active{transform:scale(.97)}
+.boton svg{width:22px;height:22px;flex:none}
+.boton.verde{background:var(--campo);color:#fff}
+.enlace{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
+@media(hover:hover){.boton:hover{background:var(--ambar-2)}.boton.verde:hover{background:var(--campo-2)}.enlace:hover{text-decoration-thickness:3px}}
+.solo-pc{display:none}
 
-  .hero{padding:44px 0 32px}
-  .hero-grid{display:grid;gap:34px;align-items:center}
-  .pill{display:inline-block;background:var(--ambar-claro);color:#8a5d06;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
-  h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 16px;font-weight:800}
-  h1 span{color:var(--verde)}
-  .lead{font-size:clamp(17px,2.4vw,20px);color:var(--gris);margin:0 0 24px;max-width:36em}
-  .ctas{display:flex;flex-wrap:wrap;gap:12px}
-  .mini{margin-top:16px;font-size:14px;color:var(--gris);display:flex;flex-wrap:wrap;gap:6px 18px}
-  .mini b{color:var(--tinta)}
-  .shot{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--linea);background:#fff}
+/* Portada */
+.portada{background:var(--campo);color:#fff;overflow:clip}
+.barra{display:flex;align-items:center;gap:28px;padding-block:18px}
+.marca{display:flex;align-items:center;gap:11px;font-weight:750;font-stretch:112%;font-size:1.2rem;text-decoration:none;margin-right:auto;min-height:44px}
+.marca svg{width:28px;height:28px;color:var(--ambar)}
+.barra nav{display:none;gap:26px}
+.barra nav a{text-decoration:none;color:var(--sobre-campo);min-height:44px;display:flex;align-items:center}
+.barra nav a:hover{color:#fff}
+.portada-cuerpo{display:grid;gap:44px;padding-block:28px 56px}
+h1 span{display:block}
+h1{font-size:clamp(2.55rem,11vw,3.4rem);line-height:1;font-weight:800;font-stretch:122%}
+.portada .bajada{margin-top:20px;font-size:1.125rem;line-height:1.55;color:var(--sobre-campo);max-width:35em}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:28px}
+.nota{font-size:.95rem;color:var(--sobre-campo);margin-top:12px}
 
-  section{padding:56px 0}
-  h2{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
-  .sub{color:var(--gris);font-size:18px;margin:0 0 30px;max-width:40em}
+/* Venta de ejemplo */
+.venta{background:var(--fondo);color:var(--tinta);border-radius:18px;padding:14px;display:grid;gap:14px;align-content:start}
+.venta-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 4px 0;font-size:.95rem;color:var(--gris)}
+.venta-titulo strong{color:var(--tinta);font-size:1.05rem}
+.productos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.producto{position:relative;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:0 0 10px;text-align:left;display:grid;grid-template-rows:auto 1fr auto;transition:transform .15s var(--salida),border-color .15s;touch-action:manipulation}
+.producto:active{transform:scale(.97)}
+.producto .foto{height:76px;margin:0 0 8px;display:grid;place-items:center;border-radius:11px 11px 0 0;background:var(--menta)}
+.producto .foto.c{background:#f6ead3}
+.producto img{height:62px;width:auto;max-width:82%;object-fit:contain}
+.producto .n{padding:0 9px;font-size:.875rem;line-height:1.25}
+.producto .p,.total b{white-space:nowrap}
+.producto .p{padding:3px 9px 0;font-weight:750;color:var(--verde)}
+.producto .cuenta{position:absolute;top:6px;right:6px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--campo);color:#fff;font-weight:700;font-size:.875rem;display:grid;place-items:center}
+.producto .cuenta[hidden]{display:none}
+@media(hover:hover){.producto:hover{border-color:var(--verde)}}
+.nota-venta{background:var(--campo);color:#fff;border-radius:13px;padding:16px;display:flex;flex-direction:column;min-height:322px}
+.lineas{display:grid;gap:2px;align-content:start}
+.lineas li{display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:6px;min-height:44px;border-bottom:1px solid var(--campo-linea);line-height:1.25;font-size:.98rem}
+.lineas .quitar{border:0;background:none;color:var(--sobre-campo);width:44px;height:44px;font-size:1.4rem;line-height:1;border-radius:8px}
+.lineas .quitar:hover{color:#fff}
+.vacia{color:var(--sobre-campo);padding-block:10px}
+.total{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.total b{font-size:2rem;line-height:1.1;font-weight:750;font-stretch:108%;letter-spacing:-.02em}
+.nota-venta .boton{width:100%;margin-top:12px}
+.nota-venta .boton:disabled{background:var(--campo-2);color:var(--sobre-campo);cursor:not-allowed}
+.billetes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.billetes button{min-height:48px;border:1px solid #4d7b71;border-radius:10px;background:var(--campo-2);color:#fff;font-weight:650;transition:transform .15s var(--salida)}
+.billetes button:active{transform:scale(.97)}
+.billetes button:hover{border-color:var(--ambar)}
+.cambio{font-size:clamp(2.6rem,5vw,3.4rem);line-height:1.05;font-weight:800;font-stretch:112%;letter-spacing:-.03em;color:var(--ambar-2);margin-top:2px}
+.dinero{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dinero li{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--tinta)}
+.dinero small{color:#fff;font-size:.95rem;font-weight:500}
+.billete{background:var(--ambar-claro);border-radius:5px;padding:4px 12px}
+.moneda{background:#cbd5d2;border-radius:99px;min-width:34px;height:34px;padding:0 6px;display:grid;place-items:center}
+.volver{border:0;background:none;color:var(--sobre-campo);min-height:44px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start;padding:0}
+.entra{animation:entra .26s var(--salida)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
 
-  .dolor{background:var(--tinta);color:#fff}
-  .dolor .sub{color:#b9c4bf}
-  .dolor-grid{display:grid;gap:14px}
-  .dolor-item{background:#26312c;border-radius:14px;padding:18px 18px 18px 52px;position:relative;font-size:17px}
-  .dolor-item::before{content:"✕";position:absolute;left:18px;top:17px;color:#ff8a7a;font-weight:800}
+/* Un día */
+.dia{padding-block:var(--aire)}
+.dia>.caja>h2{max-width:14em}
+.momento{margin-top:clamp(52px,7vw,96px)}
+.momento p{margin-top:12px;color:var(--gris);max-width:34em}
+.pantalla{border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--blanco)}
+.pantalla img{width:100%}
+.momento .pantalla{margin-top:24px}
+.estrecha{max-width:300px}
+.ejemplo{font-size:.95rem;color:var(--gris);margin-top:28px}
 
-  .feat{display:grid;gap:26px;align-items:center;margin-bottom:58px}
-  .feat:last-child{margin-bottom:0}
-  .feat h3{font-size:26px;margin:6px 0 10px;letter-spacing:-.01em}
-  .feat p{color:var(--gris);font-size:17px;margin:0 0 12px}
-  .feat ul{margin:0;padding:0;list-style:none}
-  .feat li{padding:5px 0 5px 30px;position:relative}
-  .feat li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145c4b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
-  .tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+/* Si algo falla */
+.falla{background:var(--menta);padding-block:var(--aire)}
+.falla dl{margin-top:clamp(32px,5vw,64px)}
+.falla dl>div{padding-block:26px;border-top:1.5px solid #a9c7bd;display:grid;gap:8px}
+.falla dt{font-size:clamp(1.45rem,3vw,2.2rem);line-height:1.15;font-weight:700;font-stretch:112%;letter-spacing:-.02em}
+.falla dd{max-width:36em;color:#36453f}
 
-  .offline{background:var(--verde);color:#fff}
-  .offline .sub{color:#cfe6dd}
-  .cards{display:grid;gap:14px}
-  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
-  .card b{display:block;font-size:18px;margin-bottom:4px}
-  .card span{color:#cfe6dd}
+/* Dueño y cajero */
+.permisos{padding-block:var(--aire)}
+.permisos .intro{margin-top:18px;color:var(--gris);max-width:36em}
+.permisos table{width:100%;border-collapse:collapse;margin-top:32px;line-height:1.35}
+.permisos th,.permisos td{padding:14px 8px;border-bottom:1px solid var(--linea);text-align:center;width:24%}
+.permisos th:first-child,.permisos td:first-child{text-align:left;width:auto;padding-left:0;font-weight:400}
+.permisos thead th{font-weight:700;color:var(--verde)}
+.permisos .si{color:var(--verde);font-weight:700}
+.permisos .no{color:var(--gris)}
+.permisos .pin{color:#7a4d00;font-weight:650}
 
-  .precio-box{background:#fff;border:2px solid var(--verde);border-radius:24px;padding:28px 22px;box-shadow:var(--sombra);max-width:560px;margin:0 auto;text-align:center}
-  .tachado{color:var(--gris);text-decoration:line-through;font-size:20px}
-  .monto{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0}
-  .monto small{font-size:24px;font-weight:700;margin-right:4px}
-  .unico{font-weight:700;color:var(--verde)}
-  .precio-box ul{text-align:left;list-style:none;padding:0;margin:22px 0}
-  .precio-box li{padding:9px 0 9px 32px;border-top:1px solid var(--linea);position:relative}
-  .precio-box li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:800}
-  .aviso{font-size:14px;color:var(--gris);margin-top:14px}
-  .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:920px;margin:0 auto}
-  .planes .precio-box{max-width:none;margin:0;display:flex;flex-direction:column}
-  .planes .precio-box .btn{margin-top:auto}
-  .precio-box:not(.plan-pro){border-color:var(--linea)}
-  .gratis{max-width:560px;margin:18px auto 0;text-align:center;color:var(--gris);font-size:15px}
+/* Mayoristas */
+.mayor{background:var(--campo);color:#fff;padding-block:var(--aire)}
+.mayor .intro{color:var(--sobre-campo);margin-top:18px;max-width:35em}
+.mayor .fotos{display:grid;gap:24px;margin-top:40px;justify-items:center}
+.mayor .proforma{display:none;background:var(--fondo);padding:12px;border-radius:18px}
+.mayor .catalogo{max-width:270px;border:8px solid #071f1b;border-radius:32px}
+.mayor ul{margin-top:36px;display:grid}
+.mayor li{padding-block:20px;border-top:1px solid var(--campo-linea);color:var(--sobre-campo)}
+.mayor li strong{display:block;color:#fff;font-size:1.15rem;margin-bottom:4px}
 
-  .pasos{display:grid;gap:14px;counter-reset:p}
-  .paso{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px 20px 20px 70px;position:relative}
-  .paso::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:800}
-  .paso b{display:block;font-size:18px}
-  .paso span{color:var(--gris)}
+/* Precios */
+.precios{padding-block:var(--aire)}
+.precios .intro{margin-top:18px;color:var(--gris);max-width:38em}
+.planes{display:grid;gap:18px;margin-top:40px}
+.plan{border-radius:18px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;align-items:flex-start}
+.plan .monto{font-size:clamp(2.7rem,5vw,4.2rem);font-weight:800;font-stretch:115%;letter-spacing:-.035em;line-height:1.05;margin-top:12px}
+.plan .monto small{font-size:1.0625rem;font-weight:500;font-stretch:100%;letter-spacing:0}
+.plan ul{margin-block:22px 28px;display:grid;gap:10px}
+.plan li{padding-left:28px;position:relative;line-height:1.45}
+.plan li::before{content:"";position:absolute;left:2px;top:.35em;width:13px;height:7px;border-left:2.5px solid;border-bottom:2.5px solid;transform:rotate(-45deg);color:var(--verde)}
+.plan .boton{margin-top:auto}
+.pro{background:var(--campo);color:#fff}
+.pro li::before{color:var(--ambar)}
+.pro h3 span{font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--sobre-campo);margin-left:8px;font-stretch:100%}
+.basico{background:var(--blanco);border:1px solid var(--linea)}
+.gratis{margin-top:26px;display:grid;gap:8px 48px;color:var(--gris)}
+.gratis strong{color:var(--tinta)}
 
-  details{background:#fff;border:1px solid var(--linea);border-radius:14px;margin-bottom:10px;padding:0 18px}
-  summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--verde);font-size:22px;line-height:1}
-  details[open] summary::after{content:"−"}
-  details p{margin:0 0 16px;color:var(--gris)}
+/* Empezar */
+.empezar{background:var(--menta);padding-block:var(--aire)}
+.empezar ol{margin-top:clamp(28px,4vw,52px);counter-reset:p}
+.empezar li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding-block:22px;border-top:1.5px solid #a9c7bd}
+.empezar li::before{content:counter(p);font-size:1.9rem;line-height:1.1;font-weight:800;font-stretch:115%;color:var(--verde);grid-row:span 2}
+.empezar li p{color:#36453f;max-width:36em}
+.empezar .acciones{margin-top:18px}
 
-  .final{text-align:center;background:var(--verde-claro)}
-  .final .ctas{justify-content:center}
-  footer{padding:28px 0 100px;color:var(--gris);font-size:14px;text-align:center}
+/* Preguntas */
+.preguntas{padding-block:var(--aire)}
+.preguntas .lista{margin-top:32px}
+details{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding-block:16px;font-weight:650;font-size:1.12rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:11px;height:11px;border-right:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(45deg) translate(-3px,-3px);flex:none;margin-right:6px;transition:transform .2s var(--salida)}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding-bottom:22px;color:var(--gris);max-width:40em}
 
-  .wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  .wa-float svg{width:32px;height:32px}
+/* Cierre */
+.cierre{background:var(--ambar);padding-block:clamp(72px,9vw,128px)}
+.cierre h2{max-width:13em;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.02}
+.cierre p{margin-top:18px;max-width:34em;font-size:1.125rem}
+.cierre :focus-visible,.empezar :focus-visible{outline-color:var(--campo)}
+.pie{background:var(--campo);color:var(--sobre-campo);padding-block:34px;font-size:1rem}
+.pie .caja{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:center}
+.pie .marca{color:#fff}
+.pie a{display:inline-flex;align-items:center;min-height:44px}
 
-  @media (min-width:760px){
-    .nav-links{display:flex}
-    .hero{padding:70px 0 50px}
-    .hero-grid{grid-template-columns:1fr 1.15fr}
-    .dolor-grid{grid-template-columns:1fr 1fr}
-    .feat{grid-template-columns:1fr 1.25fr;gap:48px}
-    .feat.rev .feat-txt{order:2}
-    .cards{grid-template-columns:repeat(3,1fr)}
-    .pasos{grid-template-columns:repeat(3,1fr)}
-    section{padding:84px 0}
-    footer{padding-bottom:40px}
-  }
+.fija{position:fixed;inset:auto 0 0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--campo);transform:translateY(110%);visibility:hidden;transition:transform .25s var(--salida),visibility 0s .25s}
+.fija.ver{transform:none;visibility:visible;transition:transform .25s var(--salida)}
+.fija .boton{width:100%;min-height:50px}
+
+@media(min-width:560px){.producto .foto{height:104px}.producto img{height:86px}}
+@media(min-width:800px){
+  .solo-pc{display:inline-flex}.solo-cel{display:none!important}
+  p.solo-pc{display:block}
+  .barra nav{display:flex}
+  .venta{grid-template-columns:1.25fr 1fr;padding:16px}
+  .venta-titulo{grid-column:1/-1}
+  .mayor .proforma{display:block}
+  .mayor .fotos{grid-template-columns:1fr 25%;align-items:center;gap:clamp(24px,4vw,56px)}
+  .mayor .catalogo{max-width:100%}
+  .mayor ul{grid-template-columns:repeat(2,1fr);column-gap:56px}
+  .planes{grid-template-columns:1.35fr 1fr}
+  .pro ul{grid-template-columns:1fr 1fr;column-gap:28px}
+  .gratis{grid-template-columns:auto 1fr}
+  .estrecha{max-width:none}
+  .falla dl>div{grid-template-columns:1fr 1fr;gap:48px;align-items:baseline}
+  .preguntas>.caja{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}
+  .preguntas .lista{margin-top:0}
+  .momento.lado{display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .momento.lado .pantalla{margin-top:0}
+  .momento.lado.inv{grid-template-columns:2fr 1fr}
+  .momento.lado.inv .pantalla{order:-1}
+  .permisos .dos{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:48px}
+  .permisos table{margin-top:0}
+  .empezar li{grid-template-columns:72px 1fr 1.5fr;gap:24px;align-items:baseline}
+  .empezar li::before{font-size:2.8rem;grid-row:auto}
+}
+@media(min-width:1160px){
+  h1{font-size:clamp(3.4rem,4.9vw,4.7rem)}
+  .portada-cuerpo{grid-template-columns:1fr 1.12fr;gap:clamp(36px,4.5vw,72px);align-items:center;padding-block:40px 84px}
+  .portada .bajada{font-size:1.2rem}
+}
+@media(min-width:1160px) and (max-width:1339px){
+  .portada-cuerpo{grid-template-columns:1fr 1.3fr;gap:36px}
+  h1{font-size:clamp(2.7rem,4.1vw,3.4rem)}
+  .total b{font-size:1.7rem}
+  .nota-venta .boton{padding-inline:10px;font-size:1rem}
+  .producto .n{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+  <symbol id="tienda" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></symbol>
+</svg>
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></i>Mostrador</a>
-    <nav class="nav-links"><a href="#funciones">Qué hace</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
-    <!-- CAMBIAR: 59170000000 por tu número (591 + número, sin espacios) en TODOS los enlaces wa.me -->
-    <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Mostrador">WhatsApp</a>
+<header class="portada">
+  <div class="caja barra">
+    <a class="marca" href="#"><svg aria-hidden="true"><use href="#tienda"/></svg>Mostrador</a>
+    <nav aria-label="Secciones"><a href="#dia">Qué hace</a><a href="#mayoristas">Mayoristas</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="enlace" href="https://wa.me/59177818220?text=Hola%2C%20tengo%20una%20consulta%20sobre%20Mostrador">WhatsApp</a>
+  </div>
+  <div class="caja portada-cuerpo" id="contenido">
+    <div>
+      <h1>Cobra, fía y cuadra la caja. <span>Sin internet.</span></h1>
+      <p class="bajada">Mostrador es el sistema de ventas e inventario para tiendas, minimarkets, supermercados y distribuidoras de Bolivia. Se instala en tu computadora y tus datos se quedan ahí.</p>
+      <div class="acciones">
+        <a class="boton solo-cel" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo gratis</a>
+        <a class="boton solo-pc" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba de 15 días</a>
+        <a class="enlace solo-pc" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis">Preguntar por WhatsApp</a>
+      </div>
+      <p class="nota solo-cel">15 días con todo incluido. Te mandamos el enlace para tu computadora.</p>
+      <p class="nota solo-pc">Para Windows 10 y 11 de 64 bits. Pesa 88 MB.</p>
+    </div>
+
+    <section class="venta claro" id="venta" aria-labelledby="venta-t">
+      <div class="venta-titulo"><strong id="venta-t">Haz una venta</strong><span>Toca los productos</span></div>
+      <div class="productos" id="productos">
+        <button type="button" class="producto" data-id="gaseosa" data-p="1300"><span class="foto"><img src="img/p-gaseosa.webp" width="186" height="220" alt=""></span><span class="n">Gaseosa 2 L</span><span class="p">Bs 13,00</span></button>
+        <button type="button" class="producto" data-id="arroz" data-p="850"><span class="foto c"><img src="img/p-arroz.webp" width="219" height="220" alt=""></span><span class="n">Arroz 1 kg</span><span class="p">Bs 8,50</span></button>
+        <button type="button" class="producto" data-id="aceite" data-p="1500"><span class="foto c"><img src="img/p-aceite.webp" width="213" height="220" alt=""></span><span class="n">Aceite 900 ml</span><span class="p">Bs 15,00</span></button>
+        <button type="button" class="producto" data-id="leche" data-p="750"><span class="foto"><img src="img/p-leche.webp" width="71" height="220" alt=""></span><span class="n">Leche 1 L</span><span class="p">Bs 7,50</span></button>
+        <button type="button" class="producto" data-id="pan" data-p="50"><span class="foto c"><img src="img/p-pan.webp" width="260" height="168" alt=""></span><span class="n">Pan, unidad</span><span class="p">Bs 0,50</span></button>
+        <button type="button" class="producto" data-id="azucar" data-p="650"><span class="foto"><img src="img/p-azucar.webp" width="260" height="184" alt=""></span><span class="n">Azúcar 1 kg</span><span class="p">Bs 6,50</span></button>
+      </div>
+      <div class="nota-venta" id="nota">
+        <ul class="lineas"><li><span>1 Gaseosa 2 L</span><span>13,00</span></li><li><span>2 Arroz 1 kg</span><span>17,00</span></li></ul>
+        <p class="total"><span>Total</span><b>Bs 30,00</b></p>
+      </div>
+      <p class="oculto" role="status" id="aviso"></p>
+    </section>
   </div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="pill">Hecho en Bolivia, para tiendas de Bolivia</span>
-      <h1>Tu tienda, en orden. <span>Sin internet.</span></h1>
-      <p class="lead">Ventas, fiados, caja e inventario en la computadora de tu negocio. Sabes cuánto ganas cada día, quién te debe y si la caja cuadra. Pruébalo 15 días gratis.</p>
-      <div class="ctas">
-        <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%20gratis"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quiero probarlo gratis</a>
-        <!-- CAMBIAR: DESCARGA_URL por el enlace del instalador en GitHub Releases -->
-        <a class="btn btn-sec" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba de 15 días</a>
-      </div>
-      <div class="mini"><span><b>Windows 10 y 11</b></span><span><b>Funciona sin internet</b></span><span><b>15 días gratis</b></span></div>
-    </div>
-    <div class="shot"><img src="img/vender.webp" width="1400" height="820" alt="Pantalla de venta de Mostrador con productos favoritos y el total en bolivianos"></div>
+<main class="claro">
+<section class="dia" id="dia">
+  <div class="caja">
+    <h2>De abrir la tienda a cerrar la caja</h2>
+
+    <article class="momento">
+      <h3>En la mañana ves cómo va el negocio</h3>
+      <p>Cuánto vendiste, cuánto ganaste, qué se está por acabar y quién se atrasó con su fiado. Todo en la primera pantalla.</p>
+      <figure class="pantalla"><picture><source media="(max-width:799px)" srcset="img/inicio-m.webp" width="529" height="240"><img src="img/inicio.webp" width="1500" height="932" loading="lazy" alt="Pantalla de inicio: vendido hoy Bs 340,74, efectivo en caja, fiados por cobrar y lista de pendientes"></picture></figure>
+    </article>
+
+    <article class="momento lado">
+      <div><h3>Fías y queda anotado</h3>
+      <p>Cada cliente tiene su límite y su plazo. Ves quién debe, cuánto y desde cuándo. El recordatorio sale listo para mandar por WhatsApp.</p></div>
+      <figure class="pantalla estrecha"><picture><source media="(max-width:799px)" srcset="img/fiados-m.webp" width="561" height="868"><img src="img/fiados.webp" width="1400" height="850" loading="lazy" alt="Pantalla de fiados con la lista de clientes que deben y la cuenta de uno de ellos"></picture></figure>
+    </article>
+
+    <article class="momento lado inv">
+      <div><h3>Sabes qué pedir antes de que falte</h3>
+      <p>Mostrador calcula cuántos días te alcanza cada producto según lo que vendes. Copias el pedido y se lo mandas a tu proveedor.</p></div>
+      <figure class="pantalla estrecha"><picture><source media="(max-width:799px)" srcset="img/pedir-m.webp" width="453" height="1029"><img src="img/pedir.webp" width="1400" height="805" loading="lazy" alt="Lista de qué pedir, con lo que hay, los días que alcanza y la cantidad sugerida"></picture></figure>
+    </article>
+
+    <article class="momento lado">
+      <div><h3>En la noche, la caja cuadra o te dice cuánto falta</h3>
+      <p>Cuentas los billetes y monedas. Mostrador los compara con lo que debería haber y te muestra la diferencia exacta.</p></div>
+      <figure class="pantalla estrecha"><picture><source media="(max-width:799px)" srcset="img/cerrar-m.webp" width="414" height="450"><img src="img/cerrar.webp" width="1436" height="901" loading="lazy" alt="Cierre de caja: debía haber Bs 296,53, se contaron Bs 324,00 y sobran Bs 27,47"></picture></figure>
+    </article>
+    <p class="ejemplo">Son pantallas reales del programa, con una tienda de ejemplo.</p>
   </div>
 </section>
 
-<section class="dolor">
-  <div class="wrap">
-    <h2>¿Te pasa esto en tu tienda?</h2>
-    <p class="sub">Si dijiste que sí a dos, Mostrador te va a ahorrar plata desde la primera semana.</p>
-    <div class="dolor-grid">
-      <div class="dolor-item">El cuaderno de fiados tiene tachones y ya no sabes quién te debe cuánto.</div>
-      <div class="dolor-item">Al cerrar, la caja no cuadra y no sabes si fue un error o falta plata.</div>
-      <div class="dolor-item">Vendes todo el día pero a fin de mes no sabes cuánto ganaste.</div>
-      <div class="dolor-item">Te enteras de que se acabó un producto cuando el cliente lo pide.</div>
-      <div class="dolor-item">Cambia el dólar y tienes que recalcular precios a mano.</div>
-      <div class="dolor-item">Dejas a alguien atendiendo y no sabes qué vendió.</div>
-    </div>
+<section class="falla">
+  <div class="caja">
+    <h2>Los días malos también se vende</h2>
+    <dl>
+      <div><dt>Se corta el internet</dt><dd>Sigues vendiendo igual. Mostrador no lo necesita. Los mensajes de WhatsApp esperan guardados hasta que vuelva.</dd></div>
+      <div><dt>Se va la luz a media mañana</dt><dd>Cada venta se guarda en el momento en que la cobras. Al prender la computadora, todo lo cobrado está ahí.</dd></div>
+      <div><dt>Se malogra la computadora</dt><dd>Copias tus datos a una memoria USB y los recuperas en otra máquina con tu código de recuperación.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="funciones">
-  <div class="wrap">
-    <h2>Todo lo que necesita una tienda. Nada que sobre.</h2>
-    <p class="sub">Grande, claro y en español. Si sabes usar WhatsApp, sabes usar Mostrador.</p>
-
-    <div class="feat">
-      <div class="feat-txt">
-        <span class="tag">Fiados</span>
-        <h3>Chau cuaderno de fiados</h3>
-        <p>Cada cliente con su saldo, su límite y su plazo. Mostrador te avisa quién se pasó.</p>
-        <ul><li>Recordatorio por WhatsApp con un clic</li><li>Abonos en efectivo o QR</li><li>Estado de cuenta impreso o en PDF</li></ul>
-      </div>
-      <div class="shot"><img src="img/fiados.webp" width="1400" height="820" loading="lazy" alt="Pantalla de fiados con la lista de clientes que deben y sus saldos"></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="feat-txt">
-        <span class="tag">Caja</span>
-        <h3>La caja cuadra, y si no, sabes por qué</h3>
-        <p>Abres con tu sencillo, registras gastos y al cerrar cuentas los billetes. El programa te dice la diferencia.</p>
-        <ul><li>Cada turno con quién abrió y quién cerró</li><li>Retiros solo con el PIN del dueño</li><li>Cajeros sin acceso a tus ganancias</li></ul>
-      </div>
-      <div class="shot"><img src="img/caja.webp" width="1400" height="820" loading="lazy" alt="Pantalla de cierre de caja contando billetes"></div>
-    </div>
-
-    <div class="feat">
-      <div class="feat-txt">
-        <span class="tag">Reportes</span>
-        <h3>Sabes cuánto ganas cada día</h3>
-        <p>Ventas, ganancia, lo que más se vende y lo que más deja. A qué hora vendes más.</p>
-        <ul><li>Ganancia real, no solo ventas</li><li>Productos que no se mueven</li><li>Exporta a Excel o PDF</li></ul>
-      </div>
-      <div class="shot"><img src="img/reportes.webp" width="1400" height="820" loading="lazy" alt="Pantalla de reportes con ventas y ganancias"></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="feat-txt">
-        <span class="tag">Productos</span>
-        <h3>Inventario sin dolor de cabeza</h3>
-        <p>Carga tus productos uno por uno o desde Excel. Lector de código de barras opcional.</p>
-        <ul><li>Aviso de stock bajo y lista "qué pedir"</li><li>Costo en dólares: actualiza precios con un clic</li><li>Catálogo en PDF para mandar por WhatsApp</li></ul>
-      </div>
-      <div class="shot"><img src="img/productos.webp" width="1400" height="820" loading="lazy" alt="Pantalla de productos con stock y precios"></div>
+<section class="permisos">
+  <div class="caja">
+    <h2>Tu cajero cobra. Tú ves la ganancia.</h2>
+    <p class="intro">Cada persona entra con su PIN y lo que hace queda a su nombre.</p>
+    <div class="dos">
+      <table>
+        <caption class="oculto">Qué puede hacer el dueño y qué puede hacer el cajero</caption>
+        <thead><tr><th scope="col"><span class="oculto">Tarea</span></th><th scope="col">Dueño</th><th scope="col">Cajero</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vender, cobrar y fiar</th><td class="si">Sí</td><td class="si">Sí</td></tr>
+          <tr><th scope="row">Abrir y cerrar caja</th><td class="si">Sí</td><td class="si">Sí</td></tr>
+          <tr><th scope="row">Anular ventas o retirar dinero</th><td class="si">Sí</td><td class="pin">Con tu PIN</td></tr>
+          <tr><th scope="row">Ver costos, ganancias y reportes</th><td class="si">Sí</td><td class="no">No</td></tr>
+          <tr><th scope="row">Cambiar precios y existencias</th><td class="si">Sí</td><td class="no">No</td></tr>
+        </tbody>
+      </table>
+      <figure class="pantalla" style="margin-top:clamp(0px,calc((800px - 100vw)*99),32px)"><picture><source media="(max-width:799px)" srcset="img/reportes-m.webp" width="471" height="347"><img src="img/reportes.webp" width="1400" height="850" loading="lazy" alt="Reportes del mes: lo vendido, el costo de la mercadería, los gastos y lo que te queda"></picture></figure>
     </div>
   </div>
 </section>
 
-<section class="offline">
-  <div class="wrap">
-    <h2>Funciona sin internet. Tus datos son tuyos.</h2>
-    <p class="sub">Mostrador vive en tu computadora, no en la nube de nadie.</p>
-    <div class="cards">
-      <div class="card"><b>Sin internet</b><span>Vendes igual aunque se caiga la señal. WhatsApp se manda cuando vuelve.</span></div>
-      <div class="card"><b>Se fue la luz</b><span>No pierdes nada: cada venta se guarda al instante.</span></div>
-      <div class="card"><b>Respaldo cifrado</b><span>Copia a tu USB con un clic. Si cambias de compu, lo recuperas todo.</span></div>
+<section class="mayor" id="mayoristas">
+  <div class="caja">
+    <h2>Si vendes por mayor, trabaja con el plan Pro</h2>
+    <p class="intro">Para distribuidoras, mayoristas y negocios que reciben pedidos por WhatsApp.</p>
+    <div class="fotos">
+      <img class="proforma" src="img/proformas.webp" width="1400" height="850" loading="lazy" alt="Una proforma de Bs 799 para un cliente de reventa, con botones para cobrar, mandar por WhatsApp o guardar en PDF">
+      <img class="catalogo" src="img/catalogo.webp" width="520" height="1125" loading="lazy" alt="Pedido de Bs 39,50 armado por un cliente en su celular, con el botón Enviar pedido por WhatsApp">
     </div>
+    <ul>
+      <li><strong>Unidad, paquete y caja</strong>Cada presentación con su precio, y precio por mayor desde la cantidad que tú decidas.</li>
+      <li><strong>Proformas que se vuelven venta</strong>Las mandas en PDF o por WhatsApp. Cuando el cliente acepta, la cobras sin volver a escribirla.</li>
+      <li><strong>Catálogo que recibe pedidos</strong>Tu cliente lo abre en su celular, elige y te manda el pedido por WhatsApp.</li>
+      <li><strong>Pegar pedido</strong>Copias el mensaje de tu cliente, lo pegas y Mostrador arma la venta para que la revises.</li>
+    </ul>
   </div>
 </section>
 
-<section id="precio">
-  <div class="wrap">
-    <h2 style="text-align:center">Menos de 1 boliviano al día</h2>
-    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Pruébalo 15 días gratis, con todo. Si te sirve, eliges tu plan y pagas una vez al año.</p>
+<section class="precios" id="precios">
+  <div class="caja">
+    <h2>Pagas una vez al año</h2>
+    <p class="intro">Primero pruebas 15 días con todo incluido, también lo del plan Pro. Después eliges. Cada licencia es para una computadora.</p>
     <div class="planes">
-      <div class="precio-box plan-pro">
-        <span class="pill">Recomendado</span>
-        <h3 style="margin:12px 0 0">Pro</h3>
-        <div class="monto"><small>Bs</small>449</div>
-        <div class="unico">al año · una computadora</div>
+      <article class="plan pro">
+        <h3>Pro <span>Recomendado</span></h3>
+        <p class="monto">Bs 449 <small>al año</small></p>
         <ul>
-          <li>Todo lo de Básico</li>
-          <li>Precio por mayor, paquete y caja</li>
-          <li>Proformas (cotizaciones) en PDF y WhatsApp</li>
+          <li>Todo lo del plan Básico</li>
+          <li>Paquetes, cajas y precio por mayor</li>
+          <li>Proformas</li>
+          <li>Catálogo web con pedidos</li>
           <li>Pegar pedidos de WhatsApp</li>
-          <li>Catálogo web con pedidos e imágenes para Estados</li>
+          <li>Imágenes para tus Estados</li>
           <li>Avisos inteligentes</li>
         </ul>
-        <a class="btn btn-wa" style="width:100%" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis">Pruébalo gratis</a>
-      </div>
-      <div class="precio-box">
-        <span class="pill" style="visibility:hidden">·</span>
-        <h3 style="margin:12px 0 0">Básico</h3>
-        <div class="monto"><small>Bs</small>299</div>
-        <div class="unico">al año · una computadora</div>
+        <a class="boton" href="https://wa.me/59177818220?text=Hola%2C%20me%20interesa%20el%20plan%20Pro%20de%20Mostrador"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar por Pro</a>
+      </article>
+      <article class="plan basico">
+        <h3>Básico</h3>
+        <p class="monto">Bs 299 <small>al año</small></p>
         <ul>
-          <li>Ventas, caja y notas de venta</li>
-          <li>Productos con stock, fotos y código de barras</li>
-          <li>Fiados con recordatorios por WhatsApp</li>
-          <li>Reportes de ventas y ganancias</li>
-          <li>Cajeros con PIN y respaldos automáticos</li>
+          <li>Ventas en efectivo, QR y fiado</li>
+          <li>Productos y clientes sin límite</li>
+          <li>Caja, inventario y qué pedir</li>
+          <li>Reportes de ganancia</li>
+          <li>Cajeros con PIN y respaldos</li>
         </ul>
-        <a class="btn btn-wa" style="width:100%" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis">Pruébalo gratis</a>
-      </div>
+        <a class="boton verde" href="https://wa.me/59177818220?text=Hola%2C%20me%20interesa%20el%20plan%20B%C3%A1sico%20de%20Mostrador"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar por Básico</a>
+      </article>
     </div>
-    <p class="aviso" style="text-align:center">Pagas por QR. ¿Empezaste con Básico? Pasas a Pro pagando solo la diferencia (Bs 150). Incluye actualizaciones, ayuda por WhatsApp y la app para celular.</p>
-    <p class="gratis">¿No compras? Mostrador sigue gratis hasta 50 productos y 10 clientes con fiado, y nunca pierdes tus datos.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Empezar es fácil</h2>
-    <p class="sub">En 20 minutos ya estás vendiendo con Mostrador.</p>
-    <div class="pasos">
-      <div class="paso"><b>Escríbenos por WhatsApp</b><span>Te mandamos un video corto y el enlace para descargarlo.</span></div>
-      <div class="paso"><b>Pruébalo 15 días gratis</b><span>Con todo habilitado. Sin pagar nada antes.</span></div>
-      <div class="paso"><b>Paga por QR y actívalo</b><span>Te mandamos tu código de activación al instante. Funciona sin internet.</span></div>
+    <div class="gratis">
+      <p><strong>¿No compras?</strong></p><p>Sigues en la edición Gratis, con hasta 50 productos y 10 clientes con fiado, sin reportes de ganancia.</p>
+      <p><strong>¿Empiezas con Básico?</strong></p><p>Pasas a Pro cuando quieras pagando Bs 150.</p>
     </div>
   </div>
 </section>
 
-<section id="preguntas" style="padding-top:0">
-  <div class="wrap" style="max-width:760px">
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Necesito internet?</summary><p>No. Mostrador funciona completo sin internet. Solo lo usas si quieres mandar recordatorios por WhatsApp o descargar actualizaciones.</p></details>
-    <details><summary>¿Qué computadora necesito?</summary><p>Cualquier computadora o laptop con Windows 10 u 11 de 64 bits. No hace falta que sea nueva.</p></details>
-    <details><summary>¿Funciona con impresora de tickets y lector de código de barras?</summary><p>Sí. Con impresoras térmicas de 58 y 80 mm instaladas en Windows, y con cualquier lector de código de barras USB. Si no tienes, también funciona sin ellos.</p></details>
-    <details><summary>¿Emite facturas?</summary><p>No. Mostrador imprime notas de venta y recibos para tus clientes. Es para el control de tu negocio, no para facturación electrónica.</p></details>
-    <details><summary>¿Y si se malogra mi computadora?</summary><p>Haces respaldos a un USB con un clic. Instalas Mostrador en otra computadora, restauras el respaldo y movemos tu licencia sin costo.</p></details>
-    <details><summary>¿Puedo tener cajeros?</summary><p>Sí. Cada cajero entra con su PIN. No ven tus ganancias ni pueden anular ventas o sacar plata de la caja sin tu PIN.</p></details>
-    <details><summary>¿Maneja precios en dólares?</summary><p>Sí. Puedes poner el costo en dólares y, cuando cambia el tipo de cambio, actualizas todos los precios en bolivianos con un clic.</p></details>
-    <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 15 días son gratis, con todo. Después: Básico Bs 299 al año o Pro Bs 449 al año, por computadora. Al año el programa te avisa 30 días antes para renovar. Si no renuevas, nunca pierdes tus datos.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Por QR desde tu banco. Te mandamos tu código de activación por WhatsApp y una nota de venta con tu número de licencia.</p></details>
-    <details><summary>¿Y si compro Básico y después quiero Pro?</summary><p>Pagas solo la diferencia (Bs 150) y sigues con la misma fecha y tus mismos datos.</p></details>
+<section class="empezar" id="empezar">
+  <div class="caja">
+    <h2>Empieza en tres pasos</h2>
+    <ol>
+      <li><h3>Descarga e instala</h3><div><p>En una computadora con Windows 10 u 11. Extrae el archivo y ábrelo. Si Windows muestra “Windows protegió su PC”, toca <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el programa todavía no tiene la firma digital que Windows reconoce.</p>
+        <div class="acciones"><a class="boton verde solo-pc" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar Mostrador</a><a class="boton verde solo-cel" href="https://wa.me/59177818220?text=Hola%2C%20p%C3%A1same%20el%20enlace%20para%20instalar%20Mostrador%20en%20mi%20computadora"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir el enlace</a></div></div></li>
+      <li><h3>Carga tus productos</h3><p>Uno por uno, o todos juntos desde Excel con la plantilla que te da el programa.</p></li>
+      <li><h3>Abre caja y vende</h3><p>Con lector de código de barras, buscando por nombre o tocando la foto. Si te trabas, escríbenos por WhatsApp.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="final">
-  <div class="wrap">
-    <h2>Pruébalo 15 días en tu tienda, gratis</h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto">Si no te sirve, no pagas nada. Así de simple.</p>
-    <div class="ctas">
-      <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%20gratis">Escríbenos por WhatsApp</a>
-      <a class="btn btn-sec" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba</a>
+<section class="preguntas" id="preguntas">
+  <div class="caja">
+    <h2>Antes de decidir</h2>
+    <div class="lista">
+      <details open><summary>¿Emite facturas?</summary><p>No. Emite notas de venta, que puedes imprimir o mandar por WhatsApp. Si necesitas facturación electrónica, Mostrador no la reemplaza.</p></details>
+      <details><summary>¿Qué pasa si no renuevo?</summary><p>Te avisa desde 30 días antes. Al vencer tienes 15 días más en los que todo sigue igual. Después entra en modo consulta: ves todo, exportas y cobras fiados, pero no registras ventas nuevas hasta renovar. Tus datos no se borran.</p></details>
+      <details><summary>¿Qué equipo necesito?</summary><p>Una computadora con Windows 10 u 11 de 64 bits. El lector de código de barras y la impresora de tickets de 58 u 80 mm son opcionales.</p></details>
+      <details><summary>¿Dónde quedan mis datos?</summary><p>En tu computadora, no en una nube. Haz respaldos en una memoria USB y guarda tu código de recuperación: sin ese código nadie puede abrir el respaldo por ti.</p></details>
+      <details><summary>¿Sirve si compro mercadería en dólares?</summary><p>Sí. Puedes poner el costo en dólares y, cuando cambia el tipo de cambio, actualizar tus precios.</p></details>
+      <details><summary>¿Puedo pasar mi licencia a otra computadora?</summary><p>Sí. Se libera en la computadora anterior y se activa en la nueva. Si la anterior se malogró, escríbenos y lo vemos contigo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="cierre">
+  <div class="caja">
+    <h2>Cierra la caja de hoy con Mostrador</h2>
+    <p>15 días con todo incluido. Cuando terminen, tú decides.</p>
+    <div class="acciones">
+      <a class="boton verde solo-pc" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba de 15 días</a>
+      <a class="boton verde solo-cel" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo gratis</a>
+      <a class="enlace solo-pc" href="https://wa.me/59177818220?text=Hola%2C%20tengo%20una%20consulta%20sobre%20Mostrador">Preguntar por WhatsApp</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">Mostrador · Programa para tiendas · Bolivia<br>WhatsApp: <!-- CAMBIAR --> 70000000</div>
-</footer>
+<footer class="pie"><div class="caja">
+  <a class="marca" href="#"><svg aria-hidden="true"><use href="#tienda"/></svg>Mostrador</a>
+  <span>Hecho en Bolivia</span>
+  <a href="https://wa.me/59177818220">WhatsApp 77818220</a>
+</div></footer>
 
-<a class="wa-float" aria-label="Escribir por WhatsApp" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Mostrador"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="fija solo-cel" id="fija"><a class="boton" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo gratis</a></div>
 
+<script>
+(function(){
+  var nota=document.getElementById('nota'),aviso=document.getElementById('aviso'),botones=[].slice.call(document.querySelectorAll('.producto'));
+  var cat={},venta={gaseosa:1,arroz:2},orden=['gaseosa','arroz'],paso='vender',pago=0;
+  botones.forEach(function(b){
+    cat[b.dataset.id]={n:b.querySelector('.n').textContent,p:+b.dataset.p,b:b};
+    var c=document.createElement('span');c.className='cuenta';c.hidden=true;b.appendChild(c);
+    b.addEventListener('click',function(){
+      if(paso==='listo')vaciar();
+      var id=b.dataset.id;
+      if(!venta[id]){venta[id]=0;orden.push(id)}
+      if(venta[id]<99)venta[id]++;
+      paso='vender';pintar();aviso.textContent=cat[id].n+', '+venta[id]+'. Total '+bs(total());
+    });
+  });
+  // Todo se calcula en centavos para no perder decimales.
+  function num(c){return (c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  function bs(c){return 'Bs '+num(c)}
+  function total(){return orden.reduce(function(s,id){return s+cat[id].p*venta[id]},0)}
+  function vaciar(){venta={};orden=[]}
+  function el(t,cl,tx){var e=document.createElement(t);if(cl)e.className=cl;if(tx!=null)e.textContent=tx;return e}
+  function boton(cl,tx,f){var b=el('button',cl,tx);b.type='button';b.addEventListener('click',f);return b}
+  function linea(tx,monto){var p=el('p','total');p.append(el('span','',tx),el('b','',bs(monto)));return p}
+  function opciones(t){
+    var o=[];
+    [10,20,50,100,200].forEach(function(d){var v=Math.ceil(t/(d*100))*d*100;if(v>t&&o.indexOf(v)<0)o.push(v)});
+    return o.sort(function(a,b){return a-b}).slice(0,3);
+  }
+  function ir(p,foco){paso=p;pintar();nota.firstElementChild.classList.add('entra');if(foco)nota.querySelector(foco).focus({preventScroll:true})}
+  function pintar(){
+    botones.forEach(function(b){var q=venta[b.dataset.id]||0,c=b.lastElementChild;c.hidden=!q;c.textContent=q});
+    nota.textContent='';
+    var t=total(),caja=el('div');caja.style.cssText='display:flex;flex-direction:column;flex:1';nota.append(caja);
+    if(paso==='vender'){
+      var ul=el('ul','lineas');
+      orden.slice(-4).forEach(function(id){
+        var li=el('li'),q=boton('quitar','−',function(){
+          if(--venta[id]<1){delete venta[id];orden.splice(orden.indexOf(id),1)}
+          pintar();aviso.textContent='Total '+bs(total());
+          (nota.querySelector('[data-q="'+id+'"]')||nota.querySelector('.quitar')||cat[id].b).focus({preventScroll:true});
+        });
+        q.dataset.q=id;q.setAttribute('aria-label','Quitar uno: '+cat[id].n);
+        li.append(el('span','',venta[id]+' '+cat[id].n),el('span','',num(cat[id].p*venta[id])),q);ul.append(li);
+      });
+      if(orden.length)caja.append(ul);else caja.append(el('p','vacia','Toca un producto para empezar.'));
+      if(orden.length>4)caja.append(el('p','vacia',orden.length===5?'Y 1 producto más':'Y '+(orden.length-4)+' productos más'));
+      caja.append(linea('Total',t));
+      var c=boton('boton','Cobrar en efectivo',function(){ir('pagar','.billetes button')});c.disabled=!t;caja.append(c);
+    }else if(paso==='pagar'){
+      caja.append(el('p','','¿Con cuánto paga?'));
+      var g=el('div','billetes');
+      [t].concat(opciones(t)).forEach(function(v,i){g.append(boton('',i?'Bs '+v/100:'Exacto',function(){pago=v;ir('listo','.boton');aviso.textContent=v===t?'Pago exacto':'Dale de cambio '+bs(v-t)}))});
+      caja.append(g,linea('Total',t),boton('volver','Volver a la venta',function(){ir('vender','.boton')}));
+    }else{
+      var v=pago-t;
+      caja.append(el('p','',v?'Dale de cambio':'Venta cobrada'),el('p','cambio',v?bs(v):'Exacto'));
+      if(v){
+        var d=el('ul','dinero'),r=v;
+        [20000,10000,5000,2000,1000,500,200,100,50,20,10].forEach(function(m){
+          var n=Math.floor(r/m);r-=n*m;if(!n)return;
+          var li=el('li');if(n>1)li.append(el('small','',n+' de'));
+          li.append(el('span',m>=1000?'billete':'moneda',m<100?num(m):m/100));d.append(li);
+        });
+        caja.append(d);
+      }
+      caja.append(linea('Total',t),boton('boton','Hacer otra venta',function(){vaciar();ir('vender');botones[0].focus({preventScroll:true})}));
+    }
+  }
+  pintar();
+
+  var fija=document.getElementById('fija');
+  if('IntersectionObserver' in window){
+    var tapa=new Set(),o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?tapa.add(e.target):tapa.delete(e.target)});fija.classList.toggle('ver',!tapa.size)});
+    [document.querySelector('.portada'),document.getElementById('cierre'),document.querySelector('.pie')].forEach(function(e){o.observe(e)});
+  }
+})();
+</script>
 </body>
 </html>
