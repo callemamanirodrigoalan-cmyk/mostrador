@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostrador: ventas, fiados y caja para tu tienda</title>
+<meta name="description" content="Programa para tiendas en Bolivia: controla ventas, fiados, caja e inventario. Funciona sin internet. Desde Bs 299 al año. Prueba 15 días gratis.">
+<meta property="og:title" content="Mostrador: tu tienda, en orden. Sin internet.">
+<meta property="og:description" content="Ventas, fiados, caja e inventario en tu computadora. Prueba 15 días gratis.">
+<meta property="og:image" content="img/vender.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ==== CAMBIAR: tu número va en los enlaces wa.me (busca 59170000000) y el enlace de descarga (busca DESCARGA_URL) ==== */
+  :root{
+    --verde:#145c4b; --verde-2:#0f4a3c; --verde-claro:#e6f1ed; --ambar:#c98a12; --ambar-claro:#fdf3df;
+    --tinta:#1b2420; --gris:#5b6661; --linea:#e3e8e5; --fondo:#f7f8f6; --blanco:#fff; --rojo:#b42318;
+    --radio:18px; --sombra:0 10px 30px rgba(20,40,32,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;padding:15px 22px;border-radius:14px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-wa{background:#1fa855;color:#fff}
+  .btn-wa:hover{background:#178f47}
+  .btn-sec{background:var(--blanco);color:var(--verde);border-color:var(--verde)}
+  .btn-sec:hover{background:var(--verde-claro)}
+  .btn svg{width:22px;height:22px;flex:none}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+  .logo i{width:36px;height:36px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+  .logo i svg{width:20px;height:20px}
+  .nav-links{display:none;gap:26px;font-weight:500;color:var(--gris)}
+  .nav-links a{text-decoration:none}
+  .nav .btn{padding:10px 16px;font-size:15px}
+
+  .hero{padding:44px 0 32px}
+  .hero-grid{display:grid;gap:34px;align-items:center}
+  .pill{display:inline-block;background:var(--ambar-claro);color:#8a5d06;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 16px;font-weight:800}
+  h1 span{color:var(--verde)}
+  .lead{font-size:clamp(17px,2.4vw,20px);color:var(--gris);margin:0 0 24px;max-width:36em}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .mini{margin-top:16px;font-size:14px;color:var(--gris);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .mini b{color:var(--tinta)}
+  .shot{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--linea);background:#fff}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--gris);font-size:18px;margin:0 0 30px;max-width:40em}
+
+  .dolor{background:var(--tinta);color:#fff}
+  .dolor .sub{color:#b9c4bf}
+  .dolor-grid{display:grid;gap:14px}
+  .dolor-item{background:#26312c;border-radius:14px;padding:18px 18px 18px 52px;position:relative;font-size:17px}
+  .dolor-item::before{content:"✕";position:absolute;left:18px;top:17px;color:#ff8a7a;font-weight:800}
+
+  .feat{display:grid;gap:26px;align-items:center;margin-bottom:58px}
+  .feat:last-child{margin-bottom:0}
+  .feat h3{font-size:26px;margin:6px 0 10px;letter-spacing:-.01em}
+  .feat p{color:var(--gris);font-size:17px;margin:0 0 12px}
+  .feat ul{margin:0;padding:0;list-style:none}
+  .feat li{padding:5px 0 5px 30px;position:relative}
+  .feat li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145c4b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+  .tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+
+  .offline{background:var(--verde);color:#fff}
+  .offline .sub{color:#cfe6dd}
+  .cards{display:grid;gap:14px}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
+  .card b{display:block;font-size:18px;margin-bottom:4px}
+  .card span{color:#cfe6dd}
+
+  .precio-box{background:#fff;border:2px solid var(--verde);border-radius:24px;padding:28px 22px;box-shadow:var(--sombra);max-width:560px;margin:0 auto;text-align:center}
+  .tachado{color:var(--gris);text-decoration:line-through;font-size:20px}
+  .monto{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0}
+  .monto small{font-size:24px;font-weight:700;margin-right:4px}
+  .unico{font-weight:700;color:var(--verde)}
+  .precio-box ul{text-align:left;list-style:none;padding:0;margin:22px 0}
+  .precio-box li{padding:9px 0 9px 32px;border-top:1px solid var(--linea);position:relative}
+  .precio-box li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:800}
+  .aviso{font-size:14px;color:var(--gris);margin-top:14px}
+  .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:920px;margin:0 auto}
+  .planes .precio-box{max-width:none;margin:0;display:flex;flex-direction:column}
+  .planes .precio-box .btn{margin-top:auto}
+  .precio-box:not(.plan-pro){border-color:var(--linea)}
+  .gratis{max-width:560px;margin:18px auto 0;text-align:center;color:var(--gris);font-size:15px}
+
+  .pasos{display:grid;gap:14px;counter-reset:p}
+  .paso{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px 20px 20px 70px;position:relative}
+  .paso::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:800}
+  .paso b{display:block;font-size:18px}
+  .paso span{color:var(--gris)}
+
+  details{background:#fff;border:1px solid var(--linea);border-radius:14px;margin-bottom:10px;padding:0 18px}
+  summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--verde);font-size:22px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 16px;color:var(--gris)}
+
+  .final{text-align:center;background:var(--verde-claro)}
+  .final .ctas{justify-content:center}
+  footer{padding:28px 0 100px;color:var(--gris);font-size:14px;text-align:center}
+
+  .wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .wa-float svg{width:32px;height:32px}
+
+  @media (min-width:760px){
+    .nav-links{display:flex}
+    .hero{padding:70px 0 50px}
+    .hero-grid{grid-template-columns:1fr 1.15fr}
+    .dolor-grid{grid-template-columns:1fr 1fr}
+    .feat{grid-template-columns:1fr 1.25fr;gap:48px}
+    .feat.rev .feat-txt{order:2}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .pasos{grid-template-columns:repeat(3,1fr)}
+    section{padding:84px 0}
+    footer{padding-bottom:40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></i>Mostrador</a>
+    <nav class="nav-links"><a href="#funciones">Qué hace</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
+    <!-- CAMBIAR: 59170000000 por tu número (591 + número, sin espacios) en TODOS los enlaces wa.me -->
+    <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Mostrador">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">Hecho en Bolivia, para tiendas de Bolivia</span>
+      <h1>Tu tienda, en orden. <span>Sin internet.</span></h1>
+      <p class="lead">Ventas, fiados, caja e inventario en la computadora de tu negocio. Sabes cuánto ganas cada día, quién te debe y si la caja cuadra. Pruébalo 15 días gratis.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%20gratis"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quiero probarlo gratis</a>
+        <!-- CAMBIAR: DESCARGA_URL por el enlace del instalador en GitHub Releases -->
+        <a class="btn btn-sec" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba de 15 días</a>
+      </div>
+      <div class="mini"><span><b>Windows 10 y 11</b></span><span><b>Funciona sin internet</b></span><span><b>15 días gratis</b></span></div>
+    </div>
+    <div class="shot"><img src="img/vender.webp" width="1400" height="820" alt="Pantalla de venta de Mostrador con productos favoritos y el total en bolivianos"></div>
+  </div>
+</section>
+
+<section class="dolor">
+  <div class="wrap">
+    <h2>¿Te pasa esto en tu tienda?</h2>
+    <p class="sub">Si dijiste que sí a dos, Mostrador te va a ahorrar plata desde la primera semana.</p>
+    <div class="dolor-grid">
+      <div class="dolor-item">El cuaderno de fiados tiene tachones y ya no sabes quién te debe cuánto.</div>
+      <div class="dolor-item">Al cerrar, la caja no cuadra y no sabes si fue un error o falta plata.</div>
+      <div class="dolor-item">Vendes todo el día pero a fin de mes no sabes cuánto ganaste.</div>
+      <div class="dolor-item">Te enteras de que se acabó un producto cuando el cliente lo pide.</div>
+      <div class="dolor-item">Cambia el dólar y tienes que recalcular precios a mano.</div>
+      <div class="dolor-item">Dejas a alguien atendiendo y no sabes qué vendió.</div>
+    </div>
+  </div>
+</section>
+
+<section id="funciones">
+  <div class="wrap">
+    <h2>Todo lo que necesita una tienda. Nada que sobre.</h2>
+    <p class="sub">Grande, claro y en español. Si sabes usar WhatsApp, sabes usar Mostrador.</p>
+
+    <div class="feat">
+      <div class="feat-txt">
+        <span class="tag">Fiados</span>
+        <h3>Chau cuaderno de fiados</h3>
+        <p>Cada cliente con su saldo, su límite y su plazo. Mostrador te avisa quién se pasó.</p>
+        <ul><li>Recordatorio por WhatsApp con un clic</li><li>Abonos en efectivo o QR</li><li>Estado de cuenta impreso o en PDF</li></ul>
+      </div>
+      <div class="shot"><img src="img/fiados.webp" width="1400" height="820" loading="lazy" alt="Pantalla de fiados con la lista de clientes que deben y sus saldos"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="feat-txt">
+        <span class="tag">Caja</span>
+        <h3>La caja cuadra, y si no, sabes por qué</h3>
+        <p>Abres con tu sencillo, registras gastos y al cerrar cuentas los billetes. El programa te dice la diferencia.</p>
+        <ul><li>Cada turno con quién abrió y quién cerró</li><li>Retiros solo con el PIN del dueño</li><li>Cajeros sin acceso a tus ganancias</li></ul>
+      </div>
+      <div class="shot"><img src="img/caja.webp" width="1400" height="820" loading="lazy" alt="Pantalla de cierre de caja contando billetes"></div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-txt">
+        <span class="tag">Reportes</span>
+        <h3>Sabes cuánto ganas cada día</h3>
+        <p>Ventas, ganancia, lo que más se vende y lo que más deja. A qué hora vendes más.</p>
+        <ul><li>Ganancia real, no solo ventas</li><li>Productos que no se mueven</li><li>Exporta a Excel o PDF</li></ul>
+      </div>
+      <div class="shot"><img src="img/reportes.webp" width="1400" height="820" loading="lazy" alt="Pantalla de reportes con ventas y ganancias"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="feat-txt">
+        <span class="tag">Productos</span>
+        <h3>Inventario sin dolor de cabeza</h3>
+        <p>Carga tus productos uno por uno o desde Excel. Lector de código de barras opcional.</p>
+        <ul><li>Aviso de stock bajo y lista "qué pedir"</li><li>Costo en dólares: actualiza precios con un clic</li><li>Catálogo en PDF para mandar por WhatsApp</li></ul>
+      </div>
+      <div class="shot"><img src="img/productos.webp" width="1400" height="820" loading="lazy" alt="Pantalla de productos con stock y precios"></div>
+    </div>
+  </div>
+</section>
+
+<section class="offline">
+  <div class="wrap">
+    <h2>Funciona sin internet. Tus datos son tuyos.</h2>
+    <p class="sub">Mostrador vive en tu computadora, no en la nube de nadie.</p>
+    <div class="cards">
+      <div class="card"><b>Sin internet</b><span>Vendes igual aunque se caiga la señal. WhatsApp se manda cuando vuelve.</span></div>
+      <div class="card"><b>Se fue la luz</b><span>No pierdes nada: cada venta se guarda al instante.</span></div>
+      <div class="card"><b>Respaldo cifrado</b><span>Copia a tu USB con un clic. Si cambias de compu, lo recuperas todo.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="precio">
+  <div class="wrap">
+    <h2 style="text-align:center">Menos de 1 boliviano al día</h2>
+    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Pruébalo 15 días gratis, con todo. Si te sirve, eliges tu plan y pagas una vez al año.</p>
+    <div class="planes">
+      <div class="precio-box plan-pro">
+        <span class="pill">Recomendado</span>
+        <h3 style="margin:12px 0 0">Pro</h3>
+        <div class="monto"><small>Bs</small>449</div>
+        <div class="unico">al año · una computadora</div>
+        <ul>
+          <li>Todo lo de Básico</li>
+          <li>Precio por mayor, paquete y caja</li>
+          <li>Proformas (cotizaciones) en PDF y WhatsApp</li>
+          <li>Pegar pedidos de WhatsApp</li>
+          <li>Catálogo web con pedidos e imágenes para Estados</li>
+          <li>Avisos inteligentes</li>
+        </ul>
+        <a class="btn btn-wa" style="width:100%" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis">Pruébalo gratis</a>
+      </div>
+      <div class="precio-box">
+        <span class="pill" style="visibility:hidden">·</span>
+        <h3 style="margin:12px 0 0">Básico</h3>
+        <div class="monto"><small>Bs</small>299</div>
+        <div class="unico">al año · una computadora</div>
+        <ul>
+          <li>Ventas, caja y notas de venta</li>
+          <li>Productos con stock, fotos y código de barras</li>
+          <li>Fiados con recordatorios por WhatsApp</li>
+          <li>Reportes de ventas y ganancias</li>
+          <li>Cajeros con PIN y respaldos automáticos</li>
+        </ul>
+        <a class="btn btn-wa" style="width:100%" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%2015%20d%C3%ADas%20gratis">Pruébalo gratis</a>
+      </div>
+    </div>
+    <p class="aviso" style="text-align:center">Pagas por QR. ¿Empezaste con Básico? Pasas a Pro pagando solo la diferencia (Bs 150). Incluye actualizaciones, ayuda por WhatsApp y la app para celular.</p>
+    <p class="gratis">¿No compras? Mostrador sigue gratis hasta 50 productos y 10 clientes con fiado, y nunca pierdes tus datos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Empezar es fácil</h2>
+    <p class="sub">En 20 minutos ya estás vendiendo con Mostrador.</p>
+    <div class="pasos">
+      <div class="paso"><b>Escríbenos por WhatsApp</b><span>Te mandamos un video corto y el enlace para descargarlo.</span></div>
+      <div class="paso"><b>Pruébalo 15 días gratis</b><span>Con todo habilitado. Sin pagar nada antes.</span></div>
+      <div class="paso"><b>Paga por QR y actívalo</b><span>Te mandamos tu código de activación al instante. Funciona sin internet.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Necesito internet?</summary><p>No. Mostrador funciona completo sin internet. Solo lo usas si quieres mandar recordatorios por WhatsApp o descargar actualizaciones.</p></details>
+    <details><summary>¿Qué computadora necesito?</summary><p>Cualquier computadora o laptop con Windows 10 u 11 de 64 bits. No hace falta que sea nueva.</p></details>
+    <details><summary>¿Funciona con impresora de tickets y lector de código de barras?</summary><p>Sí. Con impresoras térmicas de 58 y 80 mm instaladas en Windows, y con cualquier lector de código de barras USB. Si no tienes, también funciona sin ellos.</p></details>
+    <details><summary>¿Emite facturas?</summary><p>No. Mostrador imprime notas de venta y recibos para tus clientes. Es para el control de tu negocio, no para facturación electrónica.</p></details>
+    <details><summary>¿Y si se malogra mi computadora?</summary><p>Haces respaldos a un USB con un clic. Instalas Mostrador en otra computadora, restauras el respaldo y movemos tu licencia sin costo.</p></details>
+    <details><summary>¿Puedo tener cajeros?</summary><p>Sí. Cada cajero entra con su PIN. No ven tus ganancias ni pueden anular ventas o sacar plata de la caja sin tu PIN.</p></details>
+    <details><summary>¿Maneja precios en dólares?</summary><p>Sí. Puedes poner el costo en dólares y, cuando cambia el tipo de cambio, actualizas todos los precios en bolivianos con un clic.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 15 días son gratis, con todo. Después: Básico Bs 299 al año o Pro Bs 449 al año, por computadora. Al año el programa te avisa 30 días antes para renovar. Si no renuevas, nunca pierdes tus datos.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Por QR desde tu banco. Te mandamos tu código de activación por WhatsApp y una nota de venta con tu número de licencia.</p></details>
+    <details><summary>¿Y si compro Básico y después quiero Pro?</summary><p>Pagas solo la diferencia (Bs 150) y sigues con la misma fecha y tus mismos datos.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Pruébalo 15 días en tu tienda, gratis</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Si no te sirve, no pagas nada. Así de simple.</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20probar%20Mostrador%20gratis">Escríbenos por WhatsApp</a>
+      <a class="btn btn-sec" href="https://github.com/callemamanirodrigoalan-cmyk/mostrador/releases/download/v1.2.1/Mostrador-1.2.1-Instalador.zip">Descargar prueba</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Mostrador · Programa para tiendas · Bolivia<br>WhatsApp: <!-- CAMBIAR --> 70000000</div>
+</footer>
+
+<a class="wa-float" aria-label="Escribir por WhatsApp" href="https://wa.me/59177818220?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Mostrador"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+</body>
+</html>
